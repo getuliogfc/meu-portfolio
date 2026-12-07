@@ -2,6 +2,16 @@ import { DOCUMENT } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import {
+  categories,
+  client,
+  companies,
+  companyIds,
+  corporateProjects,
+  professionalExperience,
+  projectFilters,
+  type ProjectFilter,
+} from './corporate-projects';
+import {
   certifications,
   Language,
   portfolioContent,
@@ -32,6 +42,47 @@ export class App {
   protected readonly profile = profile;
   protected readonly skillGroups = skillGroups;
   protected readonly certifications = certifications;
+  protected readonly client = client;
+  protected readonly companies = companies;
+  protected readonly experienceOrder = [...companyIds].reverse();
+  protected readonly experiences = computed(() => professionalExperience[this.language()]);
+  protected readonly projectFilters = projectFilters;
+  protected readonly activeFilter = signal<ProjectFilter>('all');
+  protected readonly projectTotals = {
+    all: corporateProjects.length,
+    ...Object.fromEntries(
+      companyIds.map((company) => [
+        company,
+        corporateProjects.filter((project) => project.company === company).length,
+      ]),
+    ),
+    ...Object.fromEntries(
+      categories.map((category) => [
+        category,
+        corporateProjects.filter((project) => project.category === category).length,
+      ]),
+    ),
+  } as Record<ProjectFilter, number>;
+  protected readonly projectGroups = computed(() => {
+    const filter = this.activeFilter();
+    const visible = corporateProjects.filter(
+      (project) => filter === 'all' || filter === project.category || filter === project.company,
+    );
+
+    return companyIds
+      .map((company) => ({
+        company,
+        categories: categories
+          .map((category) => ({
+            category,
+            projects: visible.filter(
+              (project) => project.company === company && project.category === category,
+            ),
+          }))
+          .filter((group) => group.projects.length > 0),
+      }))
+      .filter((group) => group.categories.length > 0);
+  });
   protected readonly navigation = ['sobre', 'experiencia', 'competencias', 'projetos', 'contato'];
 
   constructor() {

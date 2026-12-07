@@ -66,6 +66,14 @@
 
   <app-portfolio-section sectionId="experiencia" [heading]="copy().experience">
     <ul class="timeline">
+      @for (employer of experienceOrder; track employer) {
+        @let experience = experiences()[employer];
+        <li>
+          <h3>{{ companies[employer] }}</h3>
+          <p>{{ experience.role }} · {{ experience.period }} · {{ client }}</p>
+          <p>{{ experience.detail }}</p>
+        </li>
+      }
       @for (experience of copy().experiences; track experience.title) {
         <li>
           <h3>{{ experience.title }}</h3>
@@ -113,14 +121,62 @@
   </app-portfolio-section>
 
   <app-portfolio-section sectionId="projetos" [heading]="copy().projects">
-    <div class="cards">
-      @for (project of copy().projectCards; track project.title) {
-        <article class="card">
-          <h3>{{ project.title }}</h3>
-          <p>{{ project.detail }}</p>
-        </article>
+    <p class="section-copy">{{ copy().projectIntro }}</p>
+    <ul class="project-metrics">
+      @for (filter of projectFilters; track filter) {
+        <li>
+          <strong>{{ projectTotals[filter] }}</strong> {{ copy().projectMetrics[filter] }}
+        </li>
+      }
+      <li>{{ copy().businessExperience }}</li>
+    </ul>
+    <div class="actions project-filters" role="group" [attr.aria-label]="copy().filterLabel">
+      @for (filter of projectFilters; track filter) {
+        <button
+          type="button"
+          class="button"
+          [class.primary]="activeFilter() === filter"
+          [attr.aria-pressed]="activeFilter() === filter"
+          (click)="activeFilter.set(filter)"
+        >
+          {{ copy().filters[filter] }}
+        </button>
       }
     </div>
+    @for (group of projectGroups(); track group.company) {
+      <div class="project-company">
+        <h3>{{ companies[group.company] }}</h3>
+        @for (category of group.categories; track category.category) {
+          <h4>{{ copy().filters[category.category] }}</h4>
+          <div class="cards">
+            @for (project of category.projects; track project.acronym) {
+              <article class="card project-card">
+                <h5>
+                  <span aria-hidden="true">{{ project.icon }}</span>
+                  <span>{{ project.acronym }}</span>
+                </h5>
+                @if (project.name !== project.acronym) {
+                  <p lang="pt-BR">{{ project.name }}</p>
+                }
+                <p>
+                  {{ companies[project.company] }} · {{ client }} ·
+                  {{ copy().filters[project.category] }}
+                  @if (project.segment; as segment) {
+                    · {{ segment[language()] }}
+                  }
+                </p>
+                <p>{{ project.description[language()] }}</p>
+                <ul class="tags" [attr.aria-label]="copy().technologies">
+                  @for (technology of project.technologies; track technology) {
+                    <li>{{ technology }}</li>
+                  }
+                </ul>
+              </article>
+            }
+          </div>
+        }
+      </div>
+    }
   </app-portfolio-section>
 
   <app-portfolio-section sectionId="contato" [heading]="copy().contact">

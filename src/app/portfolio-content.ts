@@ -29,8 +29,6 @@ export const portfolioContent = {
       'Sou desenvolvedor OutSystems Pleno e atuo com aplicações low-code e integrações. Minha formação combina Sistemas de Informação e Marketing Digital. Minha trajetória na Força Aérea Brasileira acrescentou liderança, disciplina e responsabilidade à forma como trabalho.',
     experience: 'Experiência profissional',
     experiences: [
-      { title: 'TCS', detail: 'Período, cargo e responsabilidades a preencher.' },
-      { title: 'Sys Manager', detail: 'Período, cargo e responsabilidades a preencher.' },
       {
         title: 'Experiências anteriores',
         detail: 'Empresas, períodos e responsabilidades a preencher.',
@@ -48,23 +46,33 @@ export const portfolioContent = {
     credentialNote: 'Datas e links para verificação a preencher.',
     education: 'Formação acadêmica',
     degrees: ['Sistemas de Informação · UNESA', 'Pós-graduação em Marketing Digital · ESPM'],
-    projects: 'Projetos',
-    projectCards: [
-      {
-        title: 'Projetos profissionais',
-        detail:
-          'Espaço para estudos de caso com contexto, contribuição e resultados autorizados para divulgação.',
-      },
-      {
-        title: 'Projetos pessoais',
-        detail: 'Espaço para projetos pessoais, demonstrações e links de repositórios.',
-      },
-    ],
+    projects: 'Experiência em Projetos Corporativos — Petrobras',
+    projectIntro:
+      'Participação no desenvolvimento, modernização e sustentação de sistemas corporativos da Petrobras, por meio da Sys Manager e da Tata Consultancy Services, utilizando a plataforma OutSystems e tecnologias complementares.',
+    filterLabel: 'Filtrar projetos corporativos',
+    filters: {
+      all: 'Todos',
+      modernization: 'Modernização',
+      maintenance: 'Sustentação',
+      newProducts: 'New Products',
+      sysManager: 'Sys Manager',
+      tcs: 'TCS',
+    },
+    projectMetrics: {
+      all: 'sistemas corporativos da Petrobras',
+      sysManager: 'projetos na Sys Manager',
+      tcs: 'projeto na TCS',
+      modernization: 'projetos de modernização',
+      maintenance: 'projeto de sustentação',
+      newProducts: 'projeto de desenvolvimento de novo produto',
+    },
+    businessExperience: 'Experiência em diferentes segmentos de negócio',
+    technologies: 'Tecnologias utilizadas',
     contact: 'Contato',
     contactText: 'Entre em contato para conversar sobre oportunidades e projetos OutSystems.',
     emailPending: 'E-mail a preencher',
     githubPending: 'GitHub a preencher',
-    download: 'Baixar currículo provisório',
+    download: 'Baixar currículo',
     resume: 'curriculo-getulio-figueira-camelo.html',
     top: 'Voltar ao topo',
   },
@@ -89,8 +97,6 @@ export const portfolioContent = {
       'I am a mid-level OutSystems developer working with low-code applications and integrations. My education combines Information Systems and Digital Marketing. My time in the Brazilian Air Force shaped how I approach leadership, discipline, and responsibility at work.',
     experience: 'Professional experience',
     experiences: [
-      { title: 'TCS', detail: 'Dates, role, and responsibilities to be added.' },
-      { title: 'Sys Manager', detail: 'Dates, role, and responsibilities to be added.' },
       {
         title: 'Earlier experience',
         detail: 'Employers, dates, and responsibilities to be added.',
@@ -108,23 +114,33 @@ export const portfolioContent = {
     credentialNote: 'Dates and verification links to be added.',
     education: 'Education',
     degrees: ['Information Systems · UNESA', 'Postgraduate studies in Digital Marketing · ESPM'],
-    projects: 'Projects',
-    projectCards: [
-      {
-        title: 'Professional projects',
-        detail:
-          'Space for case studies covering project context, contributions, and outcomes approved for public sharing.',
-      },
-      {
-        title: 'Personal projects',
-        detail: 'Space for personal projects, demos, and repository links.',
-      },
-    ],
+    projects: 'Corporate Project Experience — Petrobras',
+    projectIntro:
+      'Contributed to developing, modernizing, and maintaining Petrobras corporate systems through Sys Manager and Tata Consultancy Services, using the OutSystems platform and complementary technologies.',
+    filterLabel: 'Filter corporate projects',
+    filters: {
+      all: 'All',
+      modernization: 'Modernization',
+      maintenance: 'Maintenance',
+      newProducts: 'New Products',
+      sysManager: 'Sys Manager',
+      tcs: 'TCS',
+    },
+    projectMetrics: {
+      all: 'Petrobras corporate systems',
+      sysManager: 'projects at Sys Manager',
+      tcs: 'project at TCS',
+      modernization: 'modernization projects',
+      maintenance: 'maintenance project',
+      newProducts: 'new product development project',
+    },
+    businessExperience: 'Experience across several business domains',
+    technologies: 'Technologies used',
     contact: 'Contact',
     contactText: 'Get in touch to discuss OutSystems opportunities and projects.',
     emailPending: 'Email address to be added',
     githubPending: 'GitHub profile to be added',
-    download: 'Download résumé draft',
+    download: 'Download résumé',
     resume: 'resume-getulio-figueira-camelo.html',
     top: 'Back to top',
   },
